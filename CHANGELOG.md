@@ -1,5 +1,9 @@
 # Changelog
 
+## <small>2.1.6 (2026-12-08)</small>
+
+* fix: keep file modification times in tar archives (#149) ([7b35fee](https://github.com/node-modules/compressing/commit/7b35fee)), closes [#149](https://github.com/node-modules/compressing/issues/149)
+
 ## <small>2.1.5 (2026-10-31)</small>
 
 * fix: handle Windows symlinks across supported Node.js versions (#147) ([525e508](https://github.com/node-modules/compressing/commit/525e508)), closes [#147](https://github.com/node-modules/compressing/issues/147)
