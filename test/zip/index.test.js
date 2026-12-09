@@ -111,6 +111,20 @@ describe('test/zip/index.test.js', () => {
       assert(fs.existsSync(destFile));
     });
 
+    it('zip.compressDir(dir, destFile) should reject when a file cannot be read', async () => {
+      if (isWindows || process.getuid() === 0) return;
+      const sourceDir = path.join(os.tmpdir(), randomUUID());
+      fs.mkdirSync(sourceDir);
+      fs.writeFileSync(path.join(sourceDir, 'locked.txt'), 'locked');
+      fs.chmodSync(path.join(sourceDir, 'locked.txt'), 0o000);
+      destDir = path.join(os.tmpdir(), randomUUID());
+      fs.mkdirSync(destDir, { recursive: true });
+      await assert.rejects(
+        compressing.zip.compressDir(sourceDir, path.join(destDir, 'out.zip')),
+        { code: 'EACCES' }
+      );
+    });
+
     it('zip.compressDir(dir, destStream, { ignoreBase: true })', async () => {
       const sourceDir = path.join(__dirname, '..', 'fixtures');
       destDir = path.join(os.tmpdir(), randomUUID());
